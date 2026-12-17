@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cortex — Git for vibe coders</title>
+<meta name="description" content="Share project decisions and handoffs across Claude, Codex and Antigravity with Cortex, a local MCP server backed by Kuzu.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="wrap"><a href="#home" aria-label="Cortex home"><img src="icon.svg" width="43" alt=""></a>
+<nav><a href="story.html">Story</a><a href="story.html#architecture">How it works</a><a href="story.html#plans">Pricing</a><a href="#install">Install</a><a href="#creators">Creators</a></nav>
+<a class="git" href="https://github.com/Harimuraliksofficial/Cortex"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path d="M12 0a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.3a12 12 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 3 .2 3.3a4.7 4.7 0 0 1 1.2 3.4c0 4.7-2.9 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A12 12 0 0 0 12 0Z"/></svg>GitHub ↗</a>
+<button class="menu" aria-expanded="false">Menu</button></header>
+<main>
+<section class="hero" id="home">
+<div class="breeze" aria-hidden="true">
+<svg class="wind w1" viewBox="0 0 220 48" fill="none"><path d="M4 28C54 28 78 12 126 14C160 15 182 28 198 24C210 21 212 10 202 8C193 6 189 15 196 19" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/></svg>
+<svg class="wind w2" viewBox="0 0 260 52" fill="none"><path d="M6 20C68 20 102 36 164 34C202 33 226 18 242 22C252 25 251 36 241 37C233 38 231 30 237 27" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M48 39C94 39 124 44 166 43" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".65"/></svg>
+<svg class="wind w3" viewBox="0 0 180 40" fill="none"><path d="M4 22C46 22 76 10 118 14C144 16 158 26 169 22C176 19 175 11 167 11C161 11 160 17 165 19" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/></svg>
+<span class="leaf l1"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19C5 10 11 5 20 4C19 13 14 19 5 20Z" fill="currentColor"/><path d="M4 20C8 15 13 10 19 5" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+<span class="leaf l2"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19C5 10 11 5 20 4C19 13 14 19 5 20Z" fill="currentColor"/><path d="M4 20C8 15 13 10 19 5" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+<span class="leaf l3"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18C6 10 12 6 20 5C18 13 13 18 5 18Z" fill="currentColor"/><path d="M4 19C9 14 14 10 19 6" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+<span class="leaf l4"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19C5 10 11 5 20 4C19 13 14 19 5 20Z" fill="currentColor"/><path d="M4 20C8 15 13 10 19 5" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+<span class="leaf l5"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18C6 10 12 6 20 5C18 13 13 18 5 18Z" fill="currentColor"/><path d="M4 19C9 14 14 10 19 6" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+<span class="leaf l6"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19C5 10 11 5 20 4C19 13 14 19 5 20Z" fill="currentColor"/><path d="M4 20C8 15 13 10 19 5" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+<span class="leaf l7"><svg viewBox="0 0 24 24" fill="none"><path d="M5 18C6 10 12 6 20 5C18 13 13 18 5 18Z" fill="currentColor"/><path d="M4 19C9 14 14 10 19 6" stroke="var(--paper)" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></svg></span>
+</div>
+<div class="wrap stage">
+<div class="copy"><h1><img src="cortex.svg" alt="Cortex"></h1>
+<p class="tag">Git for vibe coders<span>_</span></p>
+<div class="ask">Why do we need it?</div>
+<a class="cta" href="story.html">Look into it <span>→</span></a></div>
+<svg class="cat" viewBox="305 65 457 448" aria-hidden="true">
+<defs>
+<linearGradient id="fur" x2=".8" y2=".6"><stop stop-color="white"/><stop offset=".38" stop-color="#fafafa"/><stop offset=".72" stop-color="#d6d6d6"/><stop offset="1" stop-color="#c3c3c3"/></linearGradient>
+<linearGradient id="light"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+<pattern id="stripe" width="20" height="5.6" patternUnits="userSpaceOnUse"><path stroke="#171717" stroke-width="1" d="M0 1h20"/></pattern>
+</defs>
+<g class="tail">
+<path id="curl" fill="none" stroke="#ddd" stroke-width="37" d="M588 343Q659 337 650 270Q648 245 628 241Q608 235 624 221"/>
+
+<path fill="none" stroke="url(#stripe)" stroke-width="36" d="M588 343Q659 337 650 270Q648 245 628 241Q608 235 624 221"/>
+<path fill="none" stroke="white" stroke-width="8" d="M613 314Q642 292 624 260Q587 245 609 216"/>
+</g>
+<path fill="url(#fur)" d="M362 252L370 211 378 157Q381 145 391 151L431 170Q460 163 501 170L529 151Q542 144 546 159L555 209 567 283Q619 302 614 363L605 446H562L558 410H543L540 455H489L485 411H456L453 451H421L416 338Q360 317 362 252"/>
+<path fill="url(#light)" d="M358 263L378 147 434 169 500 168 542 146 522 287 468 328 395 312 368 292Z"/>
+<g stroke="#111" fill="none">
+<path stroke-width="0.62" d="M382 154.0H398M528 154.0H542"/>
+<path stroke-width="1.02" d="M386 159.6H405M522 159.6H543.8"/>
+<path stroke-width="0.69" d="M380 165.2H415M516 165.2H545.6"/>
+<path stroke-width="0.73" d="M382 170.8H427M510 170.8H547.4"/>
+<path stroke-width="1.04" d="M379 176.4H410M504 176.4H549.2"/>
+<path stroke-width="0.86" d="M386 182.0H398M498 182.0H551"/>
+<path stroke-width="1.22" d="M380 187.6H396M492 187.6H552.8"/>
+<path stroke-width="0.99" d="M461 188.0H550"/>
+<path stroke-width="0.99" d="M448 193.6H551"/>
+<path stroke-width="1.06" d="M434 199.2H553"/>
+<path stroke-width="1.05" d="M427 204.8H552"/>
+<path stroke-width="0.87" d="M424 210.4H554"/>
+<path stroke-width="1.02" d="M415 216.0H555"/>
+<path stroke-width="1.06" d="M406 221.6H556"/>
+<path stroke-width="0.66" d="M399 227.2H556"/>
+<path stroke-width="1.00" d="M400 232.8H559"/>
+<path stroke-width="0.89" d="M405 238.4H559"/>
+<path stroke-width="0.72" d="M398 244.0H560"/>
+<path stroke-width="1.05" d="M401 249.6H559"/>
+<path stroke-width="0.84" d="M395 255.2H561"/>
+<path stroke-width="0.84" d="M384 260.8H562"/>
+<path stroke-width="1.09" d="M387 266.4H564"/>
+<path stroke-width="1.12" d="M392 272.0H567"/>
+<path stroke-width="1.01" d="M390 277.6H565"/>
+<path stroke-width="1.21" d="M391 283.2H563"/>
+<path stroke-width="0.96" d="M392 288.8H568"/>
+<path stroke-width="1.16" d="M393 294.4H569"/>
+<path stroke-width="0.67" d="M401 300.0H578"/>
+<path stroke-width="0.82" d="M409 305.6H590"/>
+<path stroke-width="0.64" d="M419 311.2H601"/>
+<path stroke-width="0.75" d="M424 316.8H607"/>
+<path stroke-width="0.78" d="M432 322.4H611"/>
+<path stroke-width="0.78" d="M437 328.0H610"/>
+<path stroke-width="1.23" d="M442 333.6H612"/>
+<path stroke-width="1.08" d="M446 339.2H615"/>
+<path stroke-width="0.98" d="M441 344.8H615"/>
+<path stroke-width="1.04" d="M437 350.4H616"/>
+<path stroke-width="0.70" d="M436 356.0H614"/>
+<path stroke-width="1.15" d="M433 361.6H613"/>
+<path stroke-width="0.82" d="M431 367.2H613"/>
+<path stroke-width="1.22" d="M431 372.8H615"/>
+<path stroke-width="1.04" d="M428 378.4H613"/>
+<path stroke-width="0.91" d="M427 384.0H611"/>
+<path stroke-width="0.66" d="M428 389.6H610"/>
+<path stroke-width="0.64" d="M426 395.2H612"/>
+<path stroke-width="0.91" d="M426 400.8H609"/>
+<path stroke-width="1.02" d="M427 406.4H610"/>
+<path stroke-width="1.06" d="M428 412.0H458M490 412.0H541M563 412.0H605"/>
+<path stroke-width="0.91" d="M425 417.6H457M490 417.6H541M563 417.6H605"/>
+<path stroke-width="1.09" d="M426 423.2H459M490 423.2H541M563 423.2H605"/>
+<path stroke-width="0.83" d="M427 428.8H458M490 428.8H541M563 428.8H605"/>
+<path stroke-width="0.97" d="M426 434.4H457M490 434.4H541M563 434.4H605"/>
+<path stroke-width="1.10" d="M425 440.0H459M490 440.0H541M563 440.0H605"/>
+<path stroke-width="0.94" d="M426 445.6H458M490 445.6H541M563 445.6H605"/>
+<path stroke-width="0.74" d="M426 451.2H457M490 451.2H541M563 451.2H605"/>
+<path stroke-width="0.83" d="M426 456.8H459M490 456.8H541M563 456.8H605"/>
+<path stroke-width="1.09" d="M486 440.0H542M561 440.0H850"/>
+<path stroke-width="1.23" d="M427 445.6H456M491 445.6H850"/>
+<path stroke-width="0.74" d="M485 451.2H529M540 451.2H850"/>
+<path stroke-width="0.76" d="M518 456.8H850"/>
+<path stroke-width="0.68" d="M579 462.4H850"/>
+<path stroke-width="0.68" d="M645 468.0H850"/>
+<path d="M458 411h33m-31 6h19m60-9h26m-22 6h15M477 291h56m-83 39h70m-32 6h49m-34 5h54M374 257h14m-11 6h5m41-62h6m-32-34h38"/>
+</g>
+<path opacity=".75" d="M382 189l4-32 21 11-10 1v4h-7v11h-4v5zm132-17 23-17 6 36-7-3v-5h-9v-6h-13z"/>
+<g class="eyes"><path d="M405 246v-17h4v-5h12v4h4v16h-5v3h-12v-1zm79-3v-20h4v-4h14v4h4v20h-3v3h-15v-3z"/>
+<path stroke-width="2" stroke="#111" d="M399 235h32m-30 6h26m47-14h36m-29 12h34m-37 6h34"/>
+<path stroke="white" d="M407 229h5m76-5h5m-87 16h4m74-1h3"/></g>
+<path d="M447 244h8v4h-3v4h-4v-3h-3v-3h2zM441 254h7v3h-7zm11-1h6v2h-6z"/>
+<g class="heart" fill="#ff6100"><path d="M445 110h11v4h5v-4h11v5h5v11h-5v5h-5v5h-5v5h-7v-5h-5v-5h-5v-5h-5v-11h5z"/></g>
+<path class="sparkle s-a" fill="#191919" d="M332 209h4v7h6v4h-6v7h-4v-7h-6v-4h6z"/>
+<path class="sparkle s-b" fill="#191919" d="M594 144h3v5h5v3h-5v5h-3v-5h-5v-3h5z"/>
+</svg>
+</div>
+<div class="wrap controls"><a href="#install"><span>↓</span> Scroll to install</a><button id="motion" hidden>Pause motion</button></div>
+</section>
+<section id="install" class="panel">
+<div class="article">
+<small>Windows 10 / 11 · 64-bit</small>
+<h2>Install Cortex Meow<span>.</span></h2>
+<p>Install once, then connect the apps you use. These steps cover the 1.0.0 Windows wheel.</p>
+<details open><summary>01 &nbsp; Get Python and Git</summary>
+<p>Already have Python 3.11 and Git? Skip ahead. Otherwise, choose the Windows installer (64-bit) under Files on the <a href="https://www.python.org/downloads/release/python-3119/">Python 3.11.9 page</a>. Tick “Add python.exe to PATH” and choose Install Now.</p>
+<p>Install <a href="https://git-scm.com/downloads/win">Git for Windows</a> with the defaults. Close any open PowerShell windows.</p></details>
+<details><summary>02 &nbsp; Install the package</summary>
+<p>Use the supplied <code>cortex_meow-1.0.0-py3-none-any.whl</code> file. If it came in a ZIP, select Extract All. If you don’t have the wheel, see the <a href="https://github.com/Harimuraliksofficial/Cortex">GitHub README</a> for the separate source install and its setup instructions.</p>
+<p>Press Windows + E and open the folder containing the wheel. Leave the file unopened. Type <code>powershell</code> in the address bar and press Enter. Run each line separately and wait for it to finish.</p>
+<pre><code>python --version</code></pre><pre><code>git --version</code></pre>
+<p>Check for Python 3.11.x and a Git version. If either is missing, repeat step 1. Create an isolated environment, then install the wheel.</p>
+<pre><code>python -m venv "$HOME\.cortex\venv"</code></pre>
+<pre><code>&amp; "$HOME\.cortex\venv\Scripts\python.exe" -m pip install ".\cortex_meow-1.0.0-py3-none-any.whl"</code></pre>
+<p>Wait for “Successfully installed” or “Requirement already satisfied”, then close PowerShell.</p></details>
+<details><summary>03 &nbsp; Check your project</summary>
+<p>Open your project folder in File Explorer. Type <code>powershell</code> in the address bar, press Enter and run this check.</p>
+<pre><code>&amp; "$HOME\.cortex\venv\Scripts\cortex-config.exe" check --workspace "$PWD"</code></pre>
+<p>Look for “Recall passed”. Keep this window open for every app in step 4.</p></details>
+<details><summary>04 &nbsp; Connect your apps</summary>
+<p>Back up any existing configuration first. Each command copies settings to your clipboard. A blank line is normal. Paste before copying anything else.</p>
+<p>For JSON, paste the full result into an empty file or replace <code>{}</code>. For existing settings, first inspect the result in Notepad. Merge only the <code>"cortex"</code> entry inside <code>"mcpServers"</code>, replacing any previous Cortex entry. If that group is missing, insert the whole <code>"mcpServers"</code> entry inside the outer braces. Keep matching braces and separate entries with commas.</p>
+<details><summary>Antigravity IDE</summary><p>In the Agent panel, open the three dots → MCP Servers → Manage MCP Servers → View raw config. Run this in your project PowerShell window.</p><pre><code>&amp; "$HOME\.cortex\venv\Scripts\cortex-config.exe" antigravity --workspace "$PWD" | Set-Clipboard</code></pre><p>Merge the JSON as above. Save with Ctrl + S, refresh MCP Servers and check that cortex is enabled.</p></details>
+<details><summary>Codex</summary><p>Press Windows + R and enter <code>%USERPROFILE%\.codex</code>. Open config.toml in Notepad or create it using Save As → All files. Run this in the project window.</p><pre><code>&amp; "$HOME\.cortex\venv\Scripts\cortex-config.exe" codex --workspace "$PWD" | Set-Clipboard</code></pre><p>Append on a new line or replace the existing [mcp_servers.cortex] and [mcp_servers.cortex.env] sections. Save, quit and reopen Codex. Check Settings → MCP servers for cortex.</p></details>
+<details><summary>Claude Desktop</summary><p>Open your profile → Settings → Desktop app → Extensions → Local MCP servers → Edit config. Older versions use Settings → Developer → Edit Config. Open claude_desktop_config.json in Notepad. Run this in the project window.</p><pre><code>&amp; "$HOME\.cortex\venv\Scripts\cortex-config.exe" claude --workspace "$PWD" | Set-Clipboard</code></pre><p>Merge the JSON as above and save. Quit Claude from the Windows system tray and reopen it. Check for Running under Local MCP servers. In a new chat, use + → Plugins → Connectors to enable cortex.</p></details>
+<p>Close PowerShell when all apps are connected.</p></details>
+<details><summary>05 &nbsp; Test shared memory</summary>
+<p>Send this sample prompt in a test project. Approve the tool call if prompted and check the save confirmation.</p>
+<pre><code>Use Cortex remember to save a project decision. The launch mascot is an orange fox named Juniper. Show the save confirmation.</code></pre>
+<p>Start a fresh chat in a different connected app on the same project and Git branch.</p>
+<pre><code>Use Cortex recall to look up the launch mascot. What animal, colour and name were saved?</code></pre>
+<p>Check that recall ran and returned <strong>Juniper, an orange fox</strong>.</p></details>
+<details><summary>Quick help</summary>
+<p><b>Missing file?</b> Open PowerShell in the wheel folder and check its exact filename.</p>
+<p><b>Empty recall?</b> Confirm remember succeeded and both apps use the same checkout, branch and database. Check CORTEX_DB_PATH in the settings. The default is <code>%USERPROFILE%\.cortex\cortex.kuzu</code>.</p>
+<p><b>Changing projects?</b> Repeat steps 3 and 4 in the new folder and replace the old settings. Reuse the same installation.</p>
+<p><b>Automatic memory?</b> Only remember and handoff save notes. Automatic recall needs app instructions or hooks.</p></details>
+</div></section>
+<section id="creators" class="center"><small>Behind Cortex</small><h2>Meet the creators<span>.</span></h2>
+<img src="team.webp" width="2172" height="724" loading="lazy" alt="Manga illustration of the six Cortex creators"></section></main>
+<footer><div class="wrap"><a href="#home"><img width="142" src="cortex.svg" alt="Cortex home"></a><a href="https://github.com/Harimuraliksofficial/Cortex">GitHub ↗</a><a href="https://github.com/Harimuraliksofficial/Cortex/issues">Contact ↗</a><a href="#home">Back to top ↑</a></div></footer>
+</body></html>
+

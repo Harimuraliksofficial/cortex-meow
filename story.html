@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramu’s story — Cortex</title>
+<meta name="description" content="See how Cortex saves project memory, connects AI coding tools through MCP and keeps handoffs local.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<main class="story">
+<section class="chapter reveal"><div class="wrap"><div><small>01 / Meet Ramu</small><h1>One ticket left.</h1><p>Ramu is building a booking app with Claude. Two people can book the last seat at the same time. He’s traced the bug to a gap between checking stock and updating it.</p><a href="#limit" class="next">Scroll to read ↓</a></div><div role="img" aria-label="Ramu coding at his laptop" class="scene s0"></div></div></section>
+<section id="limit" class="chapter reveal"><div class="wrap"><div><small>02 / The interruption</small><h2>Limit reached.</h2><p>Claude hits its usage limit just as Ramu is ready to test the fix. He can wait for the limit to reset or open Antigravity and keep going.</p></div><div role="img" aria-label="Ramu startled by an empty meter" class="scene s1"></div></div></section>
+<section class="chapter reveal"><div class="wrap"><div><small>03 / The switch</small><h2>“Where were we?”</h2><p>Antigravity can read the code. It can’t see why Ramu ruled out a browser-only check. He spends time pasting notes, uses tokens repeating the investigation and still leaves out the failing test.</p></div><div role="img" aria-label="Ramu surrounded by notes" class="scene s2"></div></div></section>
+<section class="center reveal intro"><div class="motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><small>What if the next agent already knew?</small>
+<h2><img src="cortex.svg" alt="Cortex"></h2>
+<p>Git keeps the code. Cortex keeps the decisions, failed attempts and next steps you ask your agent to save.</p></section>
+<section class="chapter reveal"><div class="wrap"><div><small>04 / The handoff</small><h2>Back to the last seat.</h2><p>This time, Ramu asks Claude to save a checkpoint before switching. In the same checkout and branch, Antigravity recalls the plan. Update stock in one transaction, then test two buyers competing for the last seat.</p></div><div role="img" aria-label="Ramu smiling beside his cat" class="scene s3"></div></div></section>
+<section id="architecture" class="article reveal">
+<small>How it works</small><h2>One local memory<span>.</span></h2>
+<p>Choose a project to trace its path. Claude and Antigravity both work on Tickets. Switching to another project changes which notes come back.</p>
+<div class="diagram">
+<div class="projects"><button aria-pressed="true" data-project="0">Tickets</button><button aria-pressed="false" data-project="1">Attendance</button><button aria-pressed="false" data-project="2">Marks</button><button aria-pressed="false" data-project="3">Portfolio</button></div>
+<svg class="paths" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V18H50V36 M50 0V18H150V36"/></svg>
+<div class="agents"><div class="active">Claude</div><div class="active">Antigravity</div><div>Codex</div><div>Agent N</div></div>
+<div class="box">MCP server <em>FastMCP · Python</em><strong><img src="icon.svg" alt="" width="28"> Cortex library</strong></div>
+<div class="box db"><svg width="66" viewBox="0 0 70 54" aria-hidden="true"><path d="M10 12L40 7 60 33 25 45ZM10 12L60 33M25 45L40 7" fill="none" stroke="black" stroke-width="2"/><circle cx="10" cy="12" r="6"/><circle cx="40" cy="7" r="6"/><circle cx="25" cy="45" r="6"/><circle cx="60" cy="33" r="7" fill="#ff680e"/></svg>Kuzu <em>Local graph database</em></div>
+<output aria-live="polite">Tickets / main · Claude + Antigravity · Test the last seat.</output>
+</div>
+<p>MCP stands for Model Context Protocol. Each app can start its own copy of the same local Python server. FastMCP exposes the tools. The Cortex library checks the Git folder and branch, then reads or writes notes in the shared Kuzu database.</p>
+<details><summary>What comes back to the agent?</summary>
+<p>Kuzu links decisions to their predecessors. Cortex ranks active notes by matching keywords and returns the best matches that fit alongside the checkpoint. The response limit counts UTF-8 bytes, so actual token use varies by model.</p>
+<p>Retrieval runs locally without a separate AI key. Your coding app can still send recalled context to its model. Keep secrets out of notes. The code stays in your working tree and Git.</p></details>
+</section>
+<section class="panel"><div class="article reveal"><small>Tool reference</small><h2>Four ways to use Cortex<span>.</span></h2>
+<div class="tool"><h3>remember</h3><div><p>Save a decision, constraint or failed attempt. Replacing a decision with the same subject and kind can link it to its earlier version.</p><q>Remember that the stock update must be transactional.</q></div></div><div class="tool"><h3>recall</h3><div><p>Find relevant active notes and the open checkpoint for this checkout and branch. Use specific keywords to narrow the reply.</p><q>Recall the stock decision and the next booking test.</q></div></div><div class="tool"><h3>handoff</h3><div><p>Save progress, blockers and next steps. Cortex adds modified file paths and closes the previous open checkpoint on this branch.</p><q>Save a handoff. The fix is drafted. Next, test two buyers and one seat.</q></div></div><div class="tool"><h3>forget</h3><div><p>Remove saved information on request. Use a record ID for precision. Matching text can remove multiple records across branches. Backups and chat history are separate.</p><q>Forget only the test note with the record ID I provide.</q></div></div>
+</div></section>
+<section id="plans" class="article reveal">
+<small>Pricing</small><h2>Local or shared<span>.</span></h2>
+<div class="plans"><div><small>Local</small><h3>Free</h3><p>Open-source Cortex on your computer. Connect multiple coding apps to one Kuzu database. Each checkout and branch has its own context.</p></div>
+<div><small>Hosted · Planned</small><h3>Monthly subscription</h3><p>A shared team workspace across devices with member permissions, managed Neo4j storage and backups. Pricing will follow a pilot.</p></div></div>
+<details><summary>What else is planned?</summary><p>Today, keyword search can miss paraphrases. Hybrid search would combine exact matches with meaning-based retrieval. Opt-in sharing could let Attendance and Marks reuse a student ID format while keeping grading decisions private.</p></details>
+</section>
+<section class="center end"><h2>Ready to try it?</h2><a class="cta" href="index.html#home"><span>←</span> Back home</a><p>Find the Windows setup guide below the cat.</p></section>
+</main></body></html>
