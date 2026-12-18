@@ -74,3 +74,36 @@ document.querySelectorAll('pre').forEach(block => {
   };
   block.append(button);
 });
+
+/* Interactive presentation steps. Without JS, all examples stay visible. */
+document.querySelectorAll('[data-walk]').forEach(walk => {
+  const steps = walk.querySelector('.steps');
+  const buttons = steps.querySelectorAll('button');
+  const panels = walk.querySelectorAll('article');
+  function showStep(index) {
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', i === index));
+    panels.forEach((panel, i) => panel.hidden = i !== index);
+  }
+  buttons.forEach((button, i) => button.addEventListener('click', () => showStep(i)));
+  showStep(0);
+  steps.hidden = false;
+});
+
+const example = document.querySelector('#example');
+if (example) {
+  const note = [0.8, 0.6, 0];
+  const queries = [[0.6, 0.8, 0], note, [0, 0, 1]];
+  const messages = [
+    document.querySelector('#match').textContent,
+    'These two example vectors point in exactly the same direction.',
+    'The vectors are perpendicular. Even the nearest note can be irrelevant, so a service could reject weak matches using a score threshold.'
+  ];
+  example.addEventListener('change', () => {
+    const query = queries[example.selectedIndex];
+    const score = note.reduce((sum, n, i) => sum + n * query[i], 0);
+    document.querySelector('#similarity').textContent = score.toFixed(2);
+    document.querySelector('.meter div').style.width = score * 100 + '%';
+    document.querySelector('#math').textContent = note.map((n,i) => n + ' × ' + query[i]).join(' + ') + ' = ' + score.toFixed(2);
+    document.querySelector('#match').textContent = messages[example.selectedIndex];
+  });
+}

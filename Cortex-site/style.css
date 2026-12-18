@@ -183,3 +183,44 @@ output{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.breeze,.motes{display:none}.tag span,.sparkle,.controls span,.paths path,.db svg circle[fill="#ff680e"]{animation:none}}
 
+
+.vector{background:white;padding:90px 6%}
+.walk{margin:36px 0}
+.steps:not([hidden]){display:flex;gap:6px;margin-bottom:30px}
+.steps button{flex:1;padding:14px 3px;font-weight:bold;border:1px solid #aaa;border-radius:5px;font-size:clamp(12px,2.8vw,17px)}
+.steps button[aria-pressed=true]{background:var(--orange);border-color:black;color:black;box-shadow:0 3px #111}
+.walk article{margin:30px 0}
+.record{padding:clamp(16px,4vw,34px);background:#171817;color:white;border-radius:6px}
+.record h3{margin-top:12px}
+.edge,.score strong{color:#ff883e}
+.edge{padding:14px 0}
+.endpoint{font-weight:bold;font-size:14px;margin:26px 0 -6px}
+.walk pre{font-size:clamp(13px,2vw,16px);line-height:1.5}
+.walk code{min-width:0;overflow-wrap:anywhere}
+.record select{display:block;width:100%;max-width:400px;font:inherit;margin:10px 0;padding:10px;border-radius:4px}
+.score strong{font-size:clamp(40px,6vw,68px);letter-spacing:-.06em}
+.meter{height:10px;background:#555;margin:0 0 20px}
+.meter div{height:100%;background:var(--orange);width:96%}
+.sources{font-size:14px;line-height:2}
+.sources a{white-space:nowrap}
+.jumps{margin-bottom:42px;border-bottom:1px solid var(--line);padding-bottom:12px;font-weight:bold}
+#creators{overflow:hidden}
+#creators img{margin-top:12px;transform-origin:bottom center}
+@media(prefers-reduced-motion:no-preference){
+  .steps button,.meter div{transition:all .45s cubic-bezier(.2,.9,.3,1.4)}
+  .steps button:hover{transform:translateY(-3px)}
+  .walk article:not([hidden]){animation:stepIn .48s cubic-bezier(.2,.95,.3,1.35)}
+  #creators img.reveal{transition:transform .95s cubic-bezier(.2,.95,.3,1.32),opacity .5s}
+  #creators img.waiting{transform:translateY(30px) scale(.92)}
+  @keyframes stepIn{from{opacity:0;transform:translateY(14px)}}
+}
+@media(max-width:500px){
+  .steps button{font-size:11px}
+  .score strong{display:block}
+  .walk pre{padding:14px}
+}
+@media print{
+  .walk article[hidden]{display:block}
+  .steps:not([hidden]),pre button{display:none}
+  .waiting{opacity:1;transform:none}
+}

@@ -19,6 +19,7 @@
 <p>Git keeps the code. Cortex keeps the decisions, failed attempts and next steps you ask your agent to save.</p></section>
 <section class="chapter reveal"><div class="wrap"><div><small>04 / The handoff</small><h2>Back to the last seat.</h2><p>This time, Ramu asks Claude to save a checkpoint before switching. In the same checkout and branch, Antigravity recalls the plan. Update stock in one transaction, then test two buyers competing for the last seat.</p></div><div role="img" aria-label="Ramu smiling beside his cat" class="scene s3"></div></div></section>
 <section id="architecture" class="article reveal">
+<div class="sources jumps"><a href="#request">MCP request ↓</a> &nbsp; <a href="#qdrant">Qdrant demo ↓</a> &nbsp; <a href="#plans">Pricing ↓</a></div>
 <small>How it works</small><h2>One local memory<span>.</span></h2>
 <p>Choose a project to trace its path. Claude and Antigravity both work on Tickets. Switching to another project changes which notes come back.</p>
 <div class="diagram">
@@ -36,6 +37,113 @@
 </section>
 <section class="panel"><div class="article reveal"><small>Tool reference</small><h2>Four ways to use Cortex<span>.</span></h2>
 <div class="tool"><h3>remember</h3><div><p>Save a decision, constraint or failed attempt. Replacing a decision with the same subject and kind can link it to its earlier version.</p><q>Remember that the stock update must be transactional.</q></div></div><div class="tool"><h3>recall</h3><div><p>Find relevant active notes and the open checkpoint for this checkout and branch. Use specific keywords to narrow the reply.</p><q>Recall the stock decision and the next booking test.</q></div></div><div class="tool"><h3>handoff</h3><div><p>Save progress, blockers and next steps. Cortex adds modified file paths and closes the previous open checkpoint on this branch.</p><q>Save a handoff. The fix is drafted. Next, test two buyers and one seat.</q></div></div><div class="tool"><h3>forget</h3><div><p>Remove saved information on request. Use a record ID for precision. Matching text can remove multiple records across branches. Backups and chat history are separate.</p><q>Forget only the test note with the record ID I provide.</q></div></div>
+</div></section>
+<section class="article reveal" id="request">
+<small>Inside a handoff</small>
+<h2>What does the agent send<span>?</span></h2>
+<p>Ramu opens Antigravity and asks, “Where did we leave the ticket fix?” Follow one request from the app to the local database and back.</p>
+<div class="walk" data-walk>
+<div class="steps" hidden><button>01 Request</button><button>02 Lookup</button><button>03 Reply</button></div>
+<article>
+<h3>Antigravity → Cortex</h3>
+<p>After discovering the available tools, the app sends this JSON-RPC message through the server’s standard input. The agent asks for a small slice of project history.</p>
+<pre><code>{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "recall",
+    "arguments": {
+      "query": "ticket inventory",
+      "repo_path": "C:/projects/campus-tickets",
+      "token_budget": 720
+    }
+  }
+}</code></pre>
+<p><b>7</b> pairs this call with its reply. <b>repo_path</b> points to the checkout. Cortex reads the branch from Git. Despite its name, <b>token_budget</b> caps recall text at 720 UTF-8 bytes here. The JSON wrapper takes extra space.</p>
+</article>
+<article>
+<h3>Cortex → Kuzu</h3>
+<p>Python opens the local graph and uses Cypher to find active memories and the latest open handoff for this checkout and branch.</p>
+<div class="record"><small>Decision · active</small><h3>Use a transactional stock update</h3>
+<div class="edge">↓ supersedes</div>
+<del>Read stock, then write it separately</del></div>
+<p>The graph keeps the decision history. For ordinary recall, Cortex ranks active notes by matching words. “Inventory” earns three points in a title, topic or subject key and one in the body. Next steps and blockers get space first.</p>
+</article>
+<article>
+<h3>Cortex → Antigravity</h3>
+<p>The app receives a reply on standard output and passes the text to its model. Here’s a sample reply for request 7.</p>
+<pre><code>{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "content": [{
+      "type": "text",
+      "text": "Next: Race two requests for the last ticket. Decision: Use a transactional stock update. Failed: Separate reads and writes allowed both bookings."
+    }]
+  }
+}</code></pre>
+<p><b>What Ramu gets back</b></p>
+<q>I’ll send two simultaneous booking requests for one seat and check that exactly one succeeds.</q>
+</article>
+</div>
+</section>
+<section class="vector" id="qdrant"><div class="article reveal">
+<small>Vector search · Illustrative example</small>
+<h2>Inside a Qdrant point<span>.</span></h2>
+<p>What if Ramu asks about “two buyers, one seat” but the note says “ticket inventory”? An embedding model can turn both phrases into lists of numbers that capture similar meanings. Here’s how a Qdrant integration could work. Local Cortex currently uses Kuzu and keyword matching.</p>
+<div class="walk" data-walk>
+<div class="steps" hidden><button>01 Store</button><button>02 Search</button><button>03 Match</button></div>
+<article>
+<h3>One saved decision, one point</h3>
+<p>Assume a collection called <b>project_notes</b> configured for three dimensions and cosine distance. These short vectors are hand-picked for the demo. A real integration would use the embedding model’s output size.</p>
+<div class="endpoint">PUT /collections/project_notes/points?wait=true</div>
+<pre><code>{
+  "points": [{
+    "id": 42,
+    "vector": [0.8, 0.6, 0.0],
+    "payload": {
+      "project": "campus-tickets",
+      "branch": "main",
+      "kind": "decision",
+      "text": "Update ticket inventory in one transaction."
+    }
+  }]
+}</code></pre>
+<p>The <b>ID</b> identifies the point. The <b>vector</b> represents the note’s meaning. The <b>payload</b> holds the readable decision and the fields used to filter searches.</p>
+</article>
+<article>
+<h3>Search within the right branch</h3>
+<p>The agent would still call <b>recall</b>. A vector search service behind Cortex would embed Ramu’s question using the same model and send this HTTP request to Qdrant.</p>
+<div class="endpoint">POST /collections/project_notes/points/query</div>
+<pre><code>{
+  "query": [0.6, 0.8, 0.0],
+  "filter": {
+    "must": [
+      {"key": "project", "match": {"value": "campus-tickets"}},
+      {"key": "branch", "match": {"value": "main"}}
+    ]
+  },
+  "limit": 1,
+  "with_payload": true
+}</code></pre>
+<p>Both filters must match. The service asks for the nearest eligible point and its readable payload.</p>
+</article>
+<article>
+<h3>How close is the match?</h3>
+<p>For these unit vectors, cosine similarity is the sum of the pairwise products. Try a different query to see the score change.</p>
+<div class="record">
+<label for="example">Example query</label>
+<select id="example"><option>Two buyers, one seat</option><option>Ticket inventory</option><option>Change the page font</option></select>
+<div class="score"><strong id="similarity">0.96</strong> cosine similarity</div>
+<div class="meter"><div></div></div>
+<div id="math" aria-live="polite">0.8 × 0.6 + 0.6 × 0.8 + 0 × 0 = 0.96</div>
+</div>
+<p id="match">Point 42 is a close match. Cortex could return the saved decision about ticket inventory even when the question uses different words.</p>
+<p>A score measures similarity, not the probability that an answer is correct. The example runs entirely in this browser.</p>
+</article>
+</div>
+<div class="sources">Reference docs &nbsp; <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">MCP tools ↗</a> &nbsp; <a href="https://qdrant.tech/documentation/manage-data/points/">Qdrant points ↗</a> &nbsp; <a href="https://api.qdrant.tech/api-reference/search/query-points">Query API ↗</a></div>
 </div></section>
 <section id="plans" class="article reveal">
 <small>Pricing</small><h2>Local or shared<span>.</span></h2>
