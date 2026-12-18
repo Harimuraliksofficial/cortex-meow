@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ramu’s story — Cortex</title>
+<title>Arjun’s story — Cortex</title>
 <meta name="description" content="See how Cortex saves project memory, connects AI coding tools through MCP and keeps handoffs local.">
 <link rel="icon" href="icon.svg">
 <link rel="stylesheet" href="style.css">
@@ -11,42 +11,90 @@
 </head>
 <body>
 <main class="story">
-<section class="chapter reveal"><div class="wrap"><div><small>01 / Meet Ramu</small><h1>One ticket left.</h1><p>Ramu is building a booking app with Claude. Two people can book the last seat at the same time. He’s traced the bug to a gap between checking stock and updating it.</p><a href="#limit" class="next">Scroll to read ↓</a></div><div role="img" aria-label="Ramu coding at his laptop" class="scene s0"></div></div></section>
-<section id="limit" class="chapter reveal"><div class="wrap"><div><small>02 / The interruption</small><h2>Limit reached.</h2><p>Claude hits its usage limit just as Ramu is ready to test the fix. He can wait for the limit to reset or open Antigravity and keep going.</p></div><div role="img" aria-label="Ramu startled by an empty meter" class="scene s1"></div></div></section>
-<section class="chapter reveal"><div class="wrap"><div><small>03 / The switch</small><h2>“Where were we?”</h2><p>Antigravity can read the code. It can’t see why Ramu ruled out a browser-only check. He spends time pasting notes, uses tokens repeating the investigation and still leaves out the failing test.</p></div><div role="img" aria-label="Ramu surrounded by notes" class="scene s2"></div></div></section>
-<section class="center reveal intro"><div class="motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><small>What if the next agent already knew?</small>
+<section class="chapter reveal"><div class="wrap"><div><small>01 / The project</small><h1>Meet Arjun<span>.</span></h1>
+<p>Arjun is a software developer building a contest platform. He’s spent hours with Claude in his code editor, mapping the architecture, choosing a database and fixing bugs.</p>
+<p>They’ve narrowed the last bug down to one question. How can two buyers both book the last ticket?</p>
+<a href="#limit" class="next">Follow the story ↓</a></div><div role="img" aria-label="Arjun coding at his laptop" class="scene s0"></div></div></section>
+<section id="limit" class="chapter reveal"><div class="wrap"><div><small>02 / The switch</small><h2>Limit reached<span>.</span></h2>
+<div class="relay">Claude <b>→</b> Token limit <b>→</b> Gemini</div>
+<p>Claude hits its token limit. Arjun opens Gemini in the same project and asks it to continue.</p>
+<q>Which approach did you rule out? What’s left to test?</q>
+<p>Gemini can see the files. The reasoning behind them is still in Claude’s chat.</p></div><div role="img" aria-label="Arjun surprised by a usage limit" class="scene s1"></div></div></section>
+<section class="chapter reveal"><div class="wrap"><div><small>02 / The cost</small><h2>Explain it all again<span>?</span></h2>
+<p>Arjun can retell the story or ask Gemini to read through the previous work. Both take time and use up the space available for the next task.</p>
+<p>Even then, Gemini might miss why Arjun chose MongoDB or why a browser-only check failed to stop double bookings.</p></div><div role="img" aria-label="Arjun surrounded by project notes" class="scene s2"></div></div></section>
+<section class="center reveal intro"><div class="motes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><small>03 / What if agents could share a persistent memory?</small>
 <h2><img src="cortex.svg" alt="Cortex"></h2>
-<p>Git keeps the code. Cortex keeps the decisions, failed attempts and next steps you ask your agent to save.</p></section>
-<section class="chapter reveal"><div class="wrap"><div><small>04 / The handoff</small><h2>Back to the last seat.</h2><p>This time, Ramu asks Claude to save a checkpoint before switching. In the same checkout and branch, Antigravity recalls the plan. Update stock in one transaction, then test two buyers competing for the last seat.</p></div><div role="img" aria-label="Ramu smiling beside his cat" class="scene s3"></div></div></section>
+<p><strong>The shared memory layer for AI agents.</strong><br>One agent saves where it stopped. Another can pick up the work, even in a fresh session.</p></section>
 <section id="architecture" class="article reveal">
 <div class="sources jumps"><a href="#request">MCP request ↓</a> &nbsp; <a href="#qdrant">Qdrant demo ↓</a> &nbsp; <a href="#plans">Pricing ↓</a></div>
-<small>How it works</small><h2>One local memory<span>.</span></h2>
-<p>Choose a project to trace its path. Claude and Antigravity both work on Tickets. Switching to another project changes which notes come back.</p>
+<small>04 / How it works</small><h2>One shared memory<span>.</span></h2>
+<p>Choose a project to see which agents work on it. Claude and Gemini share the ticket project. Each project keeps its own decisions and checkpoints.</p>
+<div class="poster">
+<div class="strip"><div><div class="mini scene s0"></div>Arjun</div><div><b>Claude → Gemini</b><div>Architecture · Database<br>Bugs · Failed attempts</div></div><div><svg width="58" viewBox="0 0 90 60" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><circle cx="29" cy="31" r="24"/><path d="M29 14V31L42 40M17 3L5 12M41 3L53 12"/><circle cx="65" cy="38" r="19" fill="#ff7a23"/><path d="M57 31H73M65 31V47"/></svg>Time + tokens</div></div>
+<img src="cortex.svg" width="235" alt="Cortex">
+<div class="network">
 <div class="diagram">
 <div class="projects"><button aria-pressed="true" data-project="0">Tickets</button><button aria-pressed="false" data-project="1">Attendance</button><button aria-pressed="false" data-project="2">Marks</button><button aria-pressed="false" data-project="3">Portfolio</button></div>
 <svg class="paths" viewBox="0 0 400 36" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V18H50V36 M50 0V18H150V36"/></svg>
-<div class="agents"><div class="active">Claude</div><div class="active">Antigravity</div><div>Codex</div><div>Agent N</div></div>
+<div class="agents"><div class="active">Claude</div><div class="active">Gemini</div><div>OpenCode</div><div>Antigravity</div></div>
 <div class="box">MCP server <em>FastMCP · Python</em><strong><img src="icon.svg" alt="" width="28"> Cortex library</strong></div>
 <div class="box db"><svg width="66" viewBox="0 0 70 54" aria-hidden="true"><path d="M10 12L40 7 60 33 25 45ZM10 12L60 33M25 45L40 7" fill="none" stroke="black" stroke-width="2"/><circle cx="10" cy="12" r="6"/><circle cx="40" cy="7" r="6"/><circle cx="25" cy="45" r="6"/><circle cx="60" cy="33" r="7" fill="#ff680e"/></svg>Kuzu <em>Local graph database</em></div>
-<output aria-live="polite">Tickets / main · Claude + Antigravity · Test the last seat.</output>
+<output aria-live="polite">Tickets / main · Claude + Gemini · Test the last seat.</output>
 </div>
+<div class="powers"><small>Four tools</small><a href="#remember">01 Remember</a><a href="#recall">02 Recall</a><a href="#handoff">03 Handoff</a><a href="#forget">04 Forget</a></div>
+</div></div>
+<p>The agent handles reasoning. Cortex checks and stores the notes, so the local server doesn’t need another AI model. Git holds the code and file history.</p>
 <p>MCP stands for Model Context Protocol. Each app can start its own copy of the same local Python server. FastMCP exposes the tools. The Cortex library checks the Git folder and branch, then reads or writes notes in the shared Kuzu database.</p>
 <details><summary>What comes back to the agent?</summary>
 <p>Kuzu links decisions to their predecessors. Cortex ranks active notes by matching keywords and returns the best matches that fit alongside the checkpoint. The response limit counts UTF-8 bytes, so actual token use varies by model.</p>
 <p>Retrieval runs locally without a separate AI key. Your coding app can still send recalled context to its model. Keep secrets out of notes. The code stays in your working tree and Git.</p></details>
 </section>
-<section class="panel"><div class="article reveal"><small>Tool reference</small><h2>Four ways to use Cortex<span>.</span></h2>
-<div class="tool"><h3>remember</h3><div><p>Save a decision, constraint or failed attempt. Replacing a decision with the same subject and kind can link it to its earlier version.</p><q>Remember that the stock update must be transactional.</q></div></div><div class="tool"><h3>recall</h3><div><p>Find relevant active notes and the open checkpoint for this checkout and branch. Use specific keywords to narrow the reply.</p><q>Recall the stock decision and the next booking test.</q></div></div><div class="tool"><h3>handoff</h3><div><p>Save progress, blockers and next steps. Cortex adds modified file paths and closes the previous open checkpoint on this branch.</p><q>Save a handoff. The fix is drafted. Next, test two buyers and one seat.</q></div></div><div class="tool"><h3>forget</h3><div><p>Remove saved information on request. Use a record ID for precision. Matching text can remove multiple records across branches. Backups and chat history are separate.</p><q>Forget only the test note with the record ID I provide.</q></div></div>
+<section class="panel"><div class="article reveal"><small>05 / The four powers</small><h2>Four ways to use Cortex<span>.</span></h2>
+<div class="tool" id="remember"><h3><small>01</small><br>remember</h3><div><q>Use MongoDB because our contest schemas change frequently.</q><p>Save the decision with its reason, project, Git branch and source. Arjun’s direct instruction carries more authority than a suggestion in a document.</p><p>Check for duplicates and conflicts before writing. In the proposed trust check, a conflicting external claim stays a flagged proposal until someone approves it.</p></div></div>
+<div class="tool" id="recall"><h3><small>02</small><br>recall</h3><div><q>What did we decide about the last ticket?</q><p>Find the open handoff and relevant notes in the same checkout and branch. Fit the next action, constraints and failed attempts into a small reply.</p><p>The hybrid design combines keyword and semantic search, then follows graph links. Skip deleted, expired and replaced facts. If two active decisions disagree, ask Arjun to confirm.</p></div></div>
+<div class="tool" id="handoff"><h3><small>03</small><br>handoff</h3><div><q>The fix is drafted. Next, test two buyers trying to book the last seat.</q><p>Before the session ends, save progress, blockers and next steps. Cortex attaches the modified file paths and closes the previous open checkpoint on this branch.</p><p>A useful checkpoint also identifies the Git commit and branch. Gemini can check the current files against that starting point before editing.</p></div></div>
+<div class="tool" id="forget"><h3><small>04</small><br>forget</h3><div><q>Remove the test note with the ID I just provided.</q><p>Use a record ID for precision. A text match can affect multiple records across branches. Chat copies and backups have separate retention rules.</p><p>For sensitive data, the validation plan checks memories, source excerpts and handovers, records the deletion event, then repeats the search to verify the information is absent from active recall.</p></div></div>
 </div></section>
+<section class="article reveal" id="history">
+<small>06 / Smart memory</small><h2>Which decision still stands<span>?</span></h2>
+<p>Arjun started with PostgreSQL. When the contest forms began changing every week, he chose MongoDB on the main branch. Explore the two branches in this example.</p>
+<div class="walk" data-walk>
+<div class="steps" hidden><button>main</button><button>release</button></div>
+<article class="graph">
+<div>Contests / main</div><i>↓ database decision</i>
+<strong>MongoDB</strong>
+<div class="fork"><div><i>Source</i>Arjun’s update</div><div><i>Supersedes</i>PostgreSQL</div></div>
+<p>The link preserves the earlier choice for history. Ordinary recall returns the current decision. The source and event history let Arjun check who changed it and why.</p></article><article class="graph">
+<div>Contests / release</div><i>↓ database decision</i>
+<strong>PostgreSQL</strong>
+<div class="fork"><div><i>Source</i>Arjun’s initial choice</div><div><i>Status</i>Unchanged</div></div>
+<p>The release branch still uses its original database. A change on main leaves this branch alone.</p></article>
+</div></section>
+<section class="panel" id="validation"><div class="article reveal">
+<small>07 / Validation</small><h2>How much context is enough<span>?</span></h2>
+<p>Compare two ways to brief Gemini. Can it still name the decision, the failed approach and the next test?</p>
+<div class="sample"><b>Sample conversation</b>
+<p>Arjun: Can two people book the last ticket?<br>Claude: Yes. We read stock and write it separately. Both checks can pass.<br>Arjun: Would disabling the button help?<br>Claude: Two different browsers could still submit.<br>Arjun: Update stock in one transaction.<br>Claude: The fix is drafted. Next, test two buyers racing for one ticket.</p>
+<div class="meter"><div style="width:100%"></div></div><output></output></div>
+<div class="sample"><b>Compact handoff</b>
+<p>Use one transaction. Separate stock checks allowed double bookings. Test two buyers racing for the last ticket.</p>
+<div class="meter"><div></div></div><output></output></div>
+<p>This browser counts UTF-8 bytes in the two samples. To measure model tokens and retrieval time, run the same task with each input and record the model’s token count and elapsed time.</p>
+<details><summary>Validation plan · 30+ sessions</summary><p>Test restart persistence, updates, contradictory decisions and planted false notes. Check that the agent admits when an answer is missing. Verify deletion, then switch between two real agent setups and check whether the second agent completes the right task.</p></details>
+</div></section>
+<section class="chapter reveal"><div class="wrap"><div><small>08 / Back to Arjun</small><h2>Gemini takes over<span>.</span></h2>
+<p>This time Claude saves a checkpoint before stopping. Gemini recalls the ticket decision, sees what failed and starts the two-buyer test.</p>
+<q>One shared memory. Multiple AI agents. Continuous work.</q></div><div role="img" aria-label="Arjun smiling beside his cat" class="scene s3"></div></div></section>
 <section class="article reveal" id="request">
 <small>Inside a handoff</small>
 <h2>What does the agent send<span>?</span></h2>
-<p>Ramu opens Antigravity and asks, “Where did we leave the ticket fix?” Follow one request from the app to the local database and back.</p>
+<p>Arjun opens Gemini and asks, “What did we decide about the last ticket?” Follow one request from the app to the local database and back.</p>
 <div class="walk" data-walk>
 <div class="steps" hidden><button>01 Request</button><button>02 Lookup</button><button>03 Reply</button></div>
 <article>
-<h3>Antigravity → Cortex</h3>
-<p>After discovering the available tools, the app sends this JSON-RPC message through the server’s standard input. The agent asks for a small slice of project history.</p>
+<h3>Gemini → Cortex</h3>
+<p>After discovering the available tools, the app sends this JSON-RPC message through the server’s standard input. Gemini turns Arjun’s question into the search words “ticket inventory”. The method tools/call tells the server to run a tool. Its name, recall, selects the operation.</p>
 <pre><code>{
   "jsonrpc": "2.0",
   "id": 7,
@@ -71,8 +119,8 @@
 <p>The graph keeps the decision history. For ordinary recall, Cortex ranks active notes by matching words. “Inventory” earns three points in a title, topic or subject key and one in the body. Next steps and blockers get space first.</p>
 </article>
 <article>
-<h3>Cortex → Antigravity</h3>
-<p>The app receives a reply on standard output and passes the text to its model. Here’s a sample reply for request 7.</p>
+<h3>Cortex → Gemini</h3>
+<p>The app reads the matching ID, extracts result.content[0].text from the reply on standard output and passes the text to its model. Here’s a sample reply for request 7.</p>
 <pre><code>{
   "jsonrpc": "2.0",
   "id": 7,
@@ -83,7 +131,7 @@
     }]
   }
 }</code></pre>
-<p><b>What Ramu gets back</b></p>
+<p><b>What Arjun gets back</b></p>
 <q>I’ll send two simultaneous booking requests for one seat and check that exactly one succeeds.</q>
 </article>
 </div>
@@ -91,9 +139,9 @@
 <section class="vector" id="qdrant"><div class="article reveal">
 <small>Vector search · Illustrative example</small>
 <h2>Inside a Qdrant point<span>.</span></h2>
-<p>What if Ramu asks about “two buyers, one seat” but the note says “ticket inventory”? An embedding model can turn both phrases into lists of numbers that capture similar meanings. Here’s how a Qdrant integration could work. Local Cortex currently uses Kuzu and keyword matching.</p>
+<p>What if Arjun asks about “two buyers, one seat” but the note says “ticket inventory”? An embedding model can turn both phrases into lists of numbers that capture similar meanings. Here’s how a Qdrant integration could work. Local Cortex currently uses Kuzu and keyword matching.</p>
 <div class="walk" data-walk>
-<div class="steps" hidden><button>01 Store</button><button>02 Search</button><button>03 Match</button></div>
+<div class="steps" hidden><button>01 Store</button><button>02 Search</button><button>03 Match</button><button>04 Reply</button></div>
 <article>
 <h3>One saved decision, one point</h3>
 <p>Assume a collection called <b>project_notes</b> configured for three dimensions and cosine distance. These short vectors are hand-picked for the demo. A real integration would use the embedding model’s output size.</p>
@@ -114,7 +162,7 @@
 </article>
 <article>
 <h3>Search within the right branch</h3>
-<p>The agent would still call <b>recall</b>. A vector search service behind Cortex would embed Ramu’s question using the same model and send this HTTP request to Qdrant.</p>
+<p>The agent would still call <b>recall</b>. A vector search service behind Cortex would embed Arjun’s question using the same model and send this HTTP request to Qdrant.</p>
 <div class="endpoint">POST /collections/project_notes/points/query</div>
 <pre><code>{
   "query": [0.6, 0.8, 0.0],
@@ -142,14 +190,38 @@
 <p id="match">Point 42 is a close match. Cortex could return the saved decision about ticket inventory even when the question uses different words.</p>
 <p>A score measures similarity, not the probability that an answer is correct. The example runs entirely in this browser.</p>
 </article>
+<article>
+<h3>Qdrant → Cortex → Gemini</h3>
+<p>For “two buyers, one seat”, here’s the relevant part of an example Qdrant reply. Point 42 passed both filters. The score describes the vector match and the payload contains the decision.</p>
+<pre><code>{
+  "result": {
+    "points": [{
+      "id": 42,
+      "score": 0.96,
+      "payload": {
+        "project": "campus-tickets",
+        "branch": "main",
+        "kind": "decision",
+        "text": "Update ticket inventory in one transaction."
+      }
+    }]
+  },
+  "status": "ok"
+}</code></pre>
+<p>Cortex would check that the decision is still active, combine it with the open checkpoint and fit the reply to the request budget. Gemini receives text through MCP. It doesn’t need the raw vectors.</p>
+<q>We decided to update inventory in one transaction. I’ll test two buyers competing for one ticket and verify only one booking succeeds.</q>
+</article>
 </div>
 <div class="sources">Reference docs &nbsp; <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">MCP tools ↗</a> &nbsp; <a href="https://qdrant.tech/documentation/manage-data/points/">Qdrant points ↗</a> &nbsp; <a href="https://api.qdrant.tech/api-reference/search/query-points">Query API ↗</a></div>
 </div></section>
 <section id="plans" class="article reveal">
-<small>Pricing</small><h2>Local or shared<span>.</span></h2>
+<small>Business model / Pricing</small><h2>Local or shared<span>.</span></h2>
 <div class="plans"><div><small>Local</small><h3>Free</h3><p>Open-source Cortex on your computer. Connect multiple coding apps to one Kuzu database. Each checkout and branch has its own context.</p></div>
 <div><small>Hosted · Planned</small><h3>Monthly subscription</h3><p>A shared team workspace across devices with member permissions, managed Neo4j storage and backups. Pricing will follow a pilot.</p></div></div>
 <details><summary>What else is planned?</summary><p>Today, keyword search can miss paraphrases. Hybrid search would combine exact matches with meaning-based retrieval. Opt-in sharing could let Attendance and Marks reuse a student ID format while keeping grading decisions private.</p></details>
 </section>
-<section class="center end"><h2>Ready to try it?</h2><a class="cta" href="index.html#home"><span>←</span> Back home</a><p>Find the Windows setup guide below the cat.</p></section>
+<section class="end"><div class="article"><small>Windows / Cortex Meow 1.0.0</small><h2>Try it locally<span>.</span></h2>
+<p>After creating the virtual environment, open PowerShell in the folder containing the downloaded wheel. Run this command to install Cortex Meow.</p>
+<pre><code>&amp; "$HOME\.cortex\venv\Scripts\python.exe" -m pip install ".\cortex_meow-1.0.0-py3-none-any.whl"</code></pre>
+<div class="finish"><a class="cta" href="index.html#install">Full setup guide →</a><a href="index.html#home">← Back home</a></div></div></section>
 </main></body></html>

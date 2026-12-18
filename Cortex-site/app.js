@@ -15,10 +15,10 @@ document.addEventListener('keydown', e => {
 });
 
 const examples = [
-  [[0,1], 'Tickets / main · Claude + Antigravity · Test the last seat.'],
-  [[2], 'Attendance / main · Codex · Validate student IDs.'],
-  [[1,3], 'Marks / main · Antigravity + Agent N · Check rounding rules.'],
-  [[0,2], 'Portfolio / redesign · Claude + Codex · Review mobile layout.']
+  [[0,1], 'Tickets / main · Claude + Gemini · Test the last seat.'],
+  [[2], 'Attendance / main · OpenCode · Validate student IDs.'],
+  [[1,3], 'Marks / main · Gemini + Antigravity · Check rounding rules.'],
+  [[0,2], 'Portfolio / redesign · Claude + OpenCode · Review mobile layout.']
 ];
 const projects = document.querySelectorAll('[data-project]');
 projects.forEach((button, index) => button.onclick = () => {
@@ -105,5 +105,15 @@ if (example) {
     document.querySelector('.meter div').style.width = score * 100 + '%';
     document.querySelector('#math').textContent = note.map((n,i) => n + ' × ' + query[i]).join(' + ') + ' = ' + score.toFixed(2);
     document.querySelector('#match').textContent = messages[example.selectedIndex];
+  });
+}
+
+const samples = document.querySelectorAll('.sample');
+if (samples.length) {
+  const bytes = Array.from(samples, sample =>
+    new TextEncoder().encode(sample.querySelector('p').innerText).length);
+  samples.forEach((sample, i) => {
+    sample.querySelector('output').textContent = bytes[i] + ' bytes';
+    sample.querySelector('.meter div').style.width = (100 * bytes[i] / bytes[0]) + '%';
   });
 }
